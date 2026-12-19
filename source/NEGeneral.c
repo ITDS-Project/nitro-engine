@@ -32,6 +32,9 @@ static int fov;
 
 static int ne_main_screen = 1; // 1 = top, 0 = bottom
 
+static int ne_main_brightness = 0;
+static int ne_sub_brightness = 0;
+
 static NE_BufferingMode ne_depth_buffering_mode = NE_ZBUFFERING; // Z_BUFFERING by default
 
 static uint32_t ne_dma_enabled = 0;
@@ -180,6 +183,14 @@ void NE_SwapScreens(void)
 void NE_SetFov(int fovValue)
 {
     fov = fovValue;
+}
+
+void NE_SetBrightness(int screen, int brightness)
+{
+    if (screen & 1)
+        ne_main_brightness = brightness;
+    if (screen & 2)
+        ne_sub_brightness = brightness;
 }
 
 static void ne_systems_end_all(void)
@@ -611,11 +622,19 @@ static void ne_process_common(void)
 {
     NE_UpdateInput();
 
-    if (ne_main_screen == 1)
+    if (NE_Screen == ne_main_screen)
+    {
         lcdMainOnTop();
+        setBrightness(1, ne_main_brightness);
+        setBrightness(2, ne_sub_brightness);
+    }
     else
+    {
         lcdMainOnBottom();
-
+        setBrightness(1, ne_sub_brightness);
+        setBrightness(2, ne_main_brightness);
+    }
+    
     NE_PolyFormat(31, 0, NE_LIGHT_ALL, NE_CULL_BACK, 0);
 
     GFX_VIEWPORT = NE_viewport;
@@ -654,9 +673,17 @@ static void ne_process_dual_3d_common_start(void)
     NE_UpdateInput();
 
     if (NE_Screen == ne_main_screen)
+    {
         lcdMainOnTop();
+        setBrightness(1, ne_main_brightness);
+        setBrightness(2, ne_sub_brightness);
+    }
     else
+    {
         lcdMainOnBottom();
+        setBrightness(1, ne_sub_brightness);
+        setBrightness(2, ne_main_brightness);
+    }
 
     if (NE_Screen == 1)
     {
@@ -740,9 +767,17 @@ static void ne_process_dual_3d_fb_common_start(void)
     NE_UpdateInput();
 
     if (NE_Screen == ne_main_screen)
+    {
         lcdMainOnTop();
+        setBrightness(1, ne_main_brightness);
+        setBrightness(2, ne_sub_brightness);
+    }
     else
+    {
         lcdMainOnBottom();
+        setBrightness(1, ne_sub_brightness);
+        setBrightness(2, ne_main_brightness);
+    }
 
     if (NE_Screen == 1)
     {
@@ -834,9 +869,17 @@ static void ne_do_dma(void)
 static void ne_process_dual_3d_dma_common_start(void)
 {
     if (NE_Screen == ne_main_screen)
-        lcdMainOnBottom();
-    else
+    {
         lcdMainOnTop();
+        setBrightness(1, ne_main_brightness);
+        setBrightness(2, ne_sub_brightness);
+    }
+    else
+    {
+        lcdMainOnBottom();
+        setBrightness(1, ne_sub_brightness);
+        setBrightness(2, ne_main_brightness);
+    }
 
     NE_PolyFormat(31, 0, NE_LIGHT_ALL, NE_CULL_BACK, 0);
 
