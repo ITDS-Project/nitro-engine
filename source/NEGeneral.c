@@ -33,8 +33,8 @@ static int fov;
 static int ne_main_screen = 1; // 1 = top, 0 = bottom
 
 static bool ne_brightness_used = false;
-static int ne_top_brightness = 0;
-static int ne_bot_brightness = 0;
+static int8_t ne_top_brightness = 0;
+static int8_t ne_bot_brightness = 0;
 
 static NE_BufferingMode ne_depth_buffering_mode = NE_ZBUFFERING; // Z_BUFFERING by default
 
